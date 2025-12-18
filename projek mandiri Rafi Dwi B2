@@ -1,0 +1,124 @@
+
+
+pakaian = []
+
+def cari_pakaian(nama):
+    for p in pakaian:
+        if p["nama"].lower() == nama.lower():
+            return p
+    return None
+
+
+def tampilkan_pakaian():
+    print("\n--- DAFTAR PAKAIAN ---")
+    if not pakaian:
+        print("Belum ada data.")
+        return
+
+    for i, p in enumerate(pakaian):
+        bersih = p["total"] - p["kotor"]
+        print(f"{i+1}. {p['nama']}")
+        print(f"   Total  : {p['total']}")
+        print(f"   Bersih : {bersih}")
+        print(f"   Kotor  : {p['kotor']}")
+
+
+def tambah_pakaian():
+    print("\n--- TAMBAH PAKAIAN ---")
+    print()
+    nama = input("Nama pakaian: ")
+    total = int(input("Jumlah total: "))
+
+    if cari_pakaian(nama):
+        print("Pakaian sudah ada.")
+        return
+
+    pakaian.append({
+        "nama": nama,
+        "total": total,
+        "kotor": 0
+    })
+
+    print("Pakaian berhasil ditambahkan.")
+
+
+def pakai_pakaian():
+    print("\n--- PAKAI PAKAIAN ---")
+    print()
+    tampilkan_pakaian()
+    nama = input("Nama pakaian yang dipakai: ")
+
+    p = cari_pakaian(nama)
+    if not p:
+        print("Pakaian tidak ditemukan.")
+        return
+
+    bersih = p["total"] - p["kotor"]
+    if bersih > 0:
+        p["kotor"] += 1
+        print("Pakaian dipakai")
+    else:
+        print("Tidak ada pakaian bersih!")
+
+
+def cuci_pakaian():
+    print("\n--- CUCI PAKAIAN ---")
+    print()
+    tampilkan_pakaian()
+    nama = input("Nama pakaian yang dicuci: ")
+
+    p = cari_pakaian(nama)
+    if not p:
+        print("Pakaian tidak ditemukan.")
+        return
+
+    if p["kotor"] > 0:
+        p["kotor"] -= 1
+        print("Pakaian dicuci")
+    else:
+        print("Tidak ada pakaian kotor.")
+
+
+def hapus_pakaian():
+    print("\n--- HAPUS PAKAIAN ---")
+    tampilkan_pakaian()
+    nama = input("Nama pakaian yang ingin dihapus: ")
+
+    p = cari_pakaian(nama)
+    if not p:
+        print("Pakaian tidak ditemukan.")
+        return
+
+    pakaian.remove(p)
+    print("Pakaian berhasil dihapus.")
+
+
+def menu():
+    print("\n=== TRACKER PAKAIAN ===")
+    print("1. Tambah pakaian")
+    print("2. Pakai pakaian")
+    print("3. Cuci pakaian")
+    print("4. Lihat daftar pakaian")
+    print("5. Hapus pakaian")
+    print("6. Keluar")
+
+
+while True:
+    menu()
+    pilih = input("Masuk Menu: ")
+
+    if pilih == "1":
+        tambah_pakaian()
+    elif pilih == "2":
+        pakai_pakaian()
+    elif pilih == "3":
+        cuci_pakaian()
+    elif pilih == "4":
+        tampilkan_pakaian()
+    elif pilih == "5":
+        hapus_pakaian()
+    elif pilih == "6":
+        print("\nTerima kasih :>")
+        break
+    else:
+        print("Pilihan tidak valid.")
